@@ -85,7 +85,8 @@ def build_graph():
             proposed = []
         document = state.get("document_text", "")
         edits = []
-        for item in proposed[:10] if isinstance(proposed, list) else []:
+        proposed_edits = proposed[:10] if isinstance(proposed, list) else []
+        for item in proposed_edits:
             if not isinstance(item, dict):
                 continue
             find, replace = item.get("find"), item.get("replace")

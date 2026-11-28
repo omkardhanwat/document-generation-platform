@@ -2,6 +2,8 @@
 
 A session-based document assistant proof of concept for the AI Chatbot & Document Generation assignment. It provides a React workspace, FastAPI service, LangGraph conversation workflow, PostgreSQL/SQLite persistence, Office document inspection and editing, optional OpenAI/Tavily/Pinecone integrations, and DOCX/PPTX/XLSX exports.
 
+Public source: [github.com/omkardhanwat/document-generation-platform](https://github.com/omkardhanwat/document-generation-platform). GitHub Actions builds the API and web Docker images and publishes them to GitHub Container Registry on pushes to `main` and version tags.
+
 ## Features
 
 - Session-scoped chat history and uploaded files, persisted by SQLAlchemy in PostgreSQL or local SQLite.

@@ -148,7 +148,8 @@ async def upload_document(sid: str, file: UploadFile = File(...)):
     incoming = Path(file.filename or "upload").name
     suffix = Path(incoming).suffix.lower()
     stem = incoming[:-len(suffix)] if suffix else incoming
-    filename = f"{re.sub(r'[^A-Za-z0-9._ ()-]', '_', stem).strip(' .')[:150] or 'upload'}{suffix}"
+    safe_stem = re.sub(r"[^A-Za-z0-9._ ()-]", "_", stem).strip(" .")[:150] or "upload"
+    filename = f"{safe_stem}{suffix}"
     if Path(filename).suffix.lower() not in SUPPORTED: raise HTTPException(415, "Supported formats: DOCX, PPTX, XLSX")
     data = await file.read(MAX_UPLOAD + 1)
     if len(data) > MAX_UPLOAD: raise HTTPException(413, "File exceeds 15 MB")
